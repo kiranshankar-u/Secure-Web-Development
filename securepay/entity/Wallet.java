@@ -26,7 +26,7 @@ public class Wallet{
     @Column(name="id", nullable=false, updatable=false)
     private UUID id;
 
-    @Column(name="userid", nullable=false, updatable=false)
+    @Column(name="user_id", nullable=false, updatable=false)
     private UUID userid;
 
     @Column(name="balance",nullable = false)
@@ -92,7 +92,7 @@ public class Wallet{
         return walletStatus;
     }
 
-    public void setWalletStatus(){
+    public void setWalletStatus(WalletStatus walletStatus){
         this.walletStatus = walletStatus;
     }
 
