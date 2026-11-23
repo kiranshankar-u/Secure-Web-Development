@@ -8,6 +8,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import java.time.Instant;
 import java.util.UUID;
 import java.math.BigDecimal;
@@ -26,8 +29,9 @@ public class Wallet{
     @Column(name="id", nullable=false, updatable=false)
     private UUID id;
 
-    @Column(name="user_id", nullable=false, updatable=false)
-    private UUID userid;
+    @OneToOne(fetch=FetchType.LAZY, optional=false)
+    @JoinColumn(name="user_id", nullable=false, unique=true)
+    private User user;
 
     @Column(name="balance",nullable = false)
     private BigDecimal balance;
@@ -36,7 +40,7 @@ public class Wallet{
     private String currency;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="walletStatus",nullable = false)
+    @Column(name="wallet_status",nullable = false)
     private WalletStatus walletStatus;
 
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -64,12 +68,11 @@ public class Wallet{
         this.updatedAt = Instant.now();
     }
 
-    public UUID getId(){
-        return id;
+    public UUID getId(){return id;
     }
 
     public UUID getUserId(){
-        return userid;
+        return user != null ? user.getId() : null;
     }
 
     public BigDecimal getBalance() {
