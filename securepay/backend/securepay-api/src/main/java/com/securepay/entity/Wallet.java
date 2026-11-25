@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.Version;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
@@ -33,7 +34,7 @@ public class Wallet{
     @JoinColumn(name="user_id", nullable=false, unique=true)
     private User user;
 
-    @Column(name="balance",nullable = false)
+    @Column(name="balance",nullable = false,precision=19, scale=2)
     private BigDecimal balance;
 
     @Column(name="currency",nullable = false)
@@ -42,6 +43,9 @@ public class Wallet{
     @Enumerated(EnumType.STRING)
     @Column(name="wallet_status",nullable = false)
     private WalletStatus walletStatus;
+
+    @Version
+    private Long version;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -75,6 +79,13 @@ public class Wallet{
         return user != null ? user.getId() : null;
     }
 
+    public User getUser(){
+        return user;
+    }
+
+    public void setUser(User user){
+        this.user = user;
+    }
     public BigDecimal getBalance() {
         return balance;
     }
@@ -97,6 +108,14 @@ public class Wallet{
 
     public void setWalletStatus(WalletStatus walletStatus){
         this.walletStatus = walletStatus;
+    }
+
+    public Instant getCreatedAt(){
+        return createdAt;
+    }
+
+    public Instant getUpdatedAt(){
+        return updatedAt;
     }
 
 }

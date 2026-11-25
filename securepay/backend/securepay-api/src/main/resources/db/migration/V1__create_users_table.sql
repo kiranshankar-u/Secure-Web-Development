@@ -1,8 +1,11 @@
-create table users (
-id UUID primary key not null,
-email varchar(255) unique not null,
-password_hash varchar(255) not null,
-role varchar(20) not null check (role in ('CUSTOMER','ADMIN')),
-account_status varchar(20) not null check (account_status in ('ACTIVE','LOCKED')),
-created_at TIMESTAMPTZ not null default current_timestamp,
-updated_at TIMESTAMPTZ not null default current_timestamp);
+CREATE TABLE users (
+                       id UUID PRIMARY KEY NOT NULL,
+                       email VARCHAR(255) UNIQUE NOT NULL,
+                       password_hash VARCHAR(255) NOT NULL,
+                       role VARCHAR(20) NOT NULL
+                           CHECK (role IN ('CUSTOMER', 'ADMIN')),
+                       account_status VARCHAR(20) NOT NULL
+                           CHECK (account_status IN ('ACTIVE', 'LOCKED')),
+                       created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                       updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
