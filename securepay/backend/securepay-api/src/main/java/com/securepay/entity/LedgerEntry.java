@@ -1,6 +1,6 @@
 package com.securepay.entity;
 
-
+import com.securepay.entity.EntryType;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -95,5 +95,9 @@ public class LedgerEntry{
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public EntryType getEntryType() {
+        return entryType;
     }
 }

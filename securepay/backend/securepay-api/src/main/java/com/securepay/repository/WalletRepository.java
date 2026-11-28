@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface WalletRepository extends JpaRepository<Wallet, UUID> {
     Optional<Wallet> findByUser_Id(UUID userId);
+    Optional<Wallet> findByUser_Email(String email);
 }

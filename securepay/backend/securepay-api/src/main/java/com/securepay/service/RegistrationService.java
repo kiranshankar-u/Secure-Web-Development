@@ -36,6 +36,15 @@ public class RegistrationService{
 
     @Transactional
     public RegisterResponse register(RegisterRequest request){
+
+        if (!request.getPassword().equals(request.getConfirmPassword())) {
+            throw new PasswordMismatchException();
+        }
+
+        if (request.getPassword().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new PasswordMismatchException("Password is too long.");
+        }
+
         String email = request.getEmail().trim().toLowerCase(Locale.ROOT);
 
         if(userRepository.findByEmail(email).isPresent()){

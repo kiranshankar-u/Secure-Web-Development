@@ -11,11 +11,11 @@ public class RegisterRequest {
     private String email;
 
     @NotBlank
-    @Size(min=12)
+    @Size(min=12,max=72)
     private String password;
 
     @NotBlank
-    @Size(min=12)
+    @Size(min=12,max=72)
     private String confirmPassword;
 
     public RegisterRequest(){}

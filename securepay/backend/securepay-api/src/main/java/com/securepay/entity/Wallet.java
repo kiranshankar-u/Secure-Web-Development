@@ -53,9 +53,7 @@ public class Wallet{
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    public Wallet(){
-
-    }
+    public Wallet(){}
 
     @PrePersist
     protected void onCreate(){
