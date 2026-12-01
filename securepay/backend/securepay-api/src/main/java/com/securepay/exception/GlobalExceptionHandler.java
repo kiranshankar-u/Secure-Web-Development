@@ -2,14 +2,28 @@ package com.securepay.exception;
 
 import com.securepay.service.EmailAlreadyExistsException;
 import com.securepay.service.PasswordMismatchException;
+
+// for payment exception
+import com.securepay.service.IdempotencyConflictException;
+import com.securepay.service.InsufficientFundsException;
+import com.securepay.service.InvalidPaymentException;
+
 import com.securepay.exception.ResourceNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+// for payment exception
+import org.springframework.dao.ConcurrencyFailureException;
+
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
+
+// for payment exception
+import org.springframework.web.bind.MissingRequestHeaderException;
+
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -86,5 +100,31 @@ public class GlobalExceptionHandler{
 
     private ResponseEntity<Map<String, String>> error(HttpStatus status, String message){
         return ResponseEntity.status(status).body(Map.of("error",message));
+    }
+
+    @ExceptionHandler(InsufficientFundsException.class)
+    public ResponseEntity<Map<String,String>> handleInsufficientFunds(InsufficientFundsException ex){
+        return error(HttpStatus.UNPROCESSABLE_ENTITY, "Insufficient funds");
+    }
+
+    @ExceptionHandler(InvalidPaymentException.class)
+    public ResponseEntity<Map<String, String>> handelInvalidPayment(InvalidPaymentException ex){
+        return error(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
+    }
+
+    @ExceptionHandler(IdempotencyConflictException.class)
+    public ResponseEntity<Map<String, String>> handleIdempotencyConflict(IdempotencyConflictException ex){
+        return error(HttpStatus.CONFLICT, "Idempotency key already used with a different request");
+    }
+
+    @ExceptionHandler(ConcurrencyFailureException.class)
+    public ResponseEntity<Map<String, String>> handleConcurrency(ConcurrencyFailureException ex){
+        log.warn("Concurency failure", ex);
+        return error(HttpStatus.CONFLICT,"Another operation is in progress. Please retry.");
+    }
+
+    @ExceptionHandler(MissingRequestHeaderException.class)
+    public ResponseEntity<Map<String, String>> handleMissingHeader(MissingRequestHeaderException ex){
+        return error(HttpStatus.BAD_REQUEST, "Missing required header: "+ ex.getHeaderName());
     }
 }

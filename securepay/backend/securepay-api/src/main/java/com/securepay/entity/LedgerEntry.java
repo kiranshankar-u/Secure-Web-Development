@@ -46,6 +46,9 @@ public class LedgerEntry{
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "balance_after", nullable = false, updatable = false, precision = 19, scale = 2)
+    private BigDecimal balanceAfter;
+
     public LedgerEntry(){}
 
     @PrePersist
@@ -99,5 +102,16 @@ public class LedgerEntry{
 
     public EntryType getEntryType() {
         return entryType;
+    }
+    public void setEntryType(EntryType entryType) {
+        this.entryType = entryType;
+    }
+
+    public BigDecimal getBalanceAfter() {
+        return balanceAfter;
+    }
+
+    public void setBalanceAfter(BigDecimal balanceAfter) {
+        this.balanceAfter = balanceAfter;
     }
 }

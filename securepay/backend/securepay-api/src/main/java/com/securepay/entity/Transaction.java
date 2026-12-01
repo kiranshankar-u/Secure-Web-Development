@@ -52,6 +52,9 @@ public class Transaction{
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    @Column(name = "idempotency_key", length = 64, updatable = false)
+    private UUID idempotencyKey;
+
     public Transaction(){}
 
     @PrePersist
@@ -127,5 +130,13 @@ public class Transaction{
 
     public Instant getUpdatedAt() {
         return updatedAt;
+    }
+
+    public UUID getIdempotencyKey() {
+        return idempotencyKey;
+    }
+
+    public void setIdempotencyKey(UUID idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
     }
 }

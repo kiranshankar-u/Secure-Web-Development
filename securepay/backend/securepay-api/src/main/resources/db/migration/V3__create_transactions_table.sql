@@ -8,7 +8,9 @@ create table transactions (
                          description varchar(255),
                          created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
                          updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
+                         idempotency_key UUID not null unique,
                          CONSTRAINT chk_different_wallets
-                             CHECK (sender_wallet_id <> receiver_wallet_id)
+                             CHECK (sender_wallet_id <> receiver_wallet_id),
+                         CONSTRAINT uq_transactions_sender_idempotency
+                              UNIQUE (sender_wallet_id, idempotency_key)
 );
