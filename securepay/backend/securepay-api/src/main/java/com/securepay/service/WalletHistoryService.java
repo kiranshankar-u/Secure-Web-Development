@@ -62,7 +62,8 @@ public class WalletHistoryService{
                 e.getTransaction().getId(),
                 e.getEntryType().name(),
                 e.getAmount(),
-                e.getCreatedAt())));
+                e.getCreatedAt(),
+                e.getBalanceAfter())));
     }
 
     private Wallet findMyWallet(String authenticatedEmail){

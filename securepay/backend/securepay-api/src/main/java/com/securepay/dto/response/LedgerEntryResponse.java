@@ -9,7 +9,8 @@ public record LedgerEntryResponse(
         UUID transactionId,
         String entryType,
         BigDecimal amount,
-        Instant createdAt
+        Instant createdAt,
+        BigDecimal balanceAfter
 ){
 
 }
