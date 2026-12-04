@@ -23,14 +23,66 @@
     import static org.junit.jupiter.api.Assertions.assertEquals;
     import static org.junit.jupiter.api.Assertions.assertTrue;
 
+    import com.securepay.entity.User;
+    import com.securepay.entity.UserRole;
+    import com.securepay.entity.AccountStatus;
+    import com.securepay.entity.WalletStatus;
+    import com.securepay.repository.UserRepository;
+    import org.junit.jupiter.api.BeforeEach;
+
     // Deliberately NOT @Transactional: each thread needs its own real transaction.
     @SpringBootTest
     class PaymentIdempotencyConcurrencyIntegrationTest {
 
         private static final String SENDER_EMAIL = "rollback.sender@securepay.test";
-        private static final UUID RECEIVER_WALLET_ID =
-                UUID.fromString("10bb6148-a57c-4eb8-b53a-3c307f4f667b");
+        private static final String RECEIVER_EMAIL = "rollback.receiver@securepay.test";
+        private UUID RECEIVER_WALLET_ID;
         private static final BigDecimal AMOUNT = new BigDecimal("1.00");
+
+        @BeforeEach
+        void setUpTestWallets() {
+
+            User senderUser = createOrGetUser(SENDER_EMAIL);
+            User receiverUser = createOrGetUser(RECEIVER_EMAIL);
+
+            createOrResetWallet(senderUser, new BigDecimal("500.00"));
+
+            Wallet receiver = createOrResetWallet(
+                    receiverUser,
+                    new BigDecimal("100.00")
+            );
+
+            RECEIVER_WALLET_ID = receiver.getId();
+        }
+
+        private User createOrGetUser(String email) {
+
+            User user = userRepository.findByEmail(email)
+                    .orElseGet(User::new);
+
+            user.setEmail(email);
+            user.setPasswordHash("integration-test-password-hash");
+            user.setRole(UserRole.CUSTOMER);
+            user.setAccountStatus(AccountStatus.ACTIVE);
+
+            return userRepository.saveAndFlush(user);
+        }
+
+        private Wallet createOrResetWallet(User user, BigDecimal balance) {
+
+            Wallet wallet = walletRepository.findByUser_Email(user.getEmail())
+                    .orElseGet(Wallet::new);
+
+            wallet.setUser(user);
+            wallet.setBalance(balance);
+            wallet.setCurrency("EUR");
+            wallet.setWalletStatus(WalletStatus.ACTIVE);
+
+            return walletRepository.saveAndFlush(wallet);
+        }
+
+        @Autowired
+        private UserRepository userRepository;
 
         @Autowired
         private PaymentService paymentService;

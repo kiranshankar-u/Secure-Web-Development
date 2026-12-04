@@ -6,6 +6,7 @@ import com.securepay.entity.LedgerEntry;
 import com.securepay.entity.EntryType;
 import com.securepay.entity.Transaction;
 import com.securepay.entity.TransactionStatus;
+import com.securepay.entity.TransactionType;
 import com.securepay.entity.Wallet;
 import com.securepay.entity.WalletStatus;
 import com.securepay.exception.ResourceNotFoundException;
@@ -94,6 +95,7 @@ public class PaymentService{
         tx.setAmount(amount);
         tx.setCurrency(sender.getCurrency());
         tx.setTransactionStatus(TransactionStatus.COMPLETED);
+        tx.setTransactionType(TransactionType.PAYMENT);
         tx.setIdempotencyKey(idempotencyKey);
         String description = request.description() == null ? null : request.description().trim();
         tx.setDescription(description == null || description.isEmpty() ? null : description);

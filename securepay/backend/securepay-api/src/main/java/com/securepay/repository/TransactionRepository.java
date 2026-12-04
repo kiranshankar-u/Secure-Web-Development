@@ -13,12 +13,19 @@ import java.util.List;
 
 public interface TransactionRepository extends JpaRepository<Transaction, UUID> {
     List<Transaction> findBySenderWallet_IdOrderByCreatedAtDesc(UUID walletId);
+
     List<Transaction> findByReceiverWallet_IdOrderByCreatedAtDesc(UUID walletId);
+
     Optional<Transaction> findBySenderWallet_IdAndIdempotencyKey(UUID senderWalletId, UUID idempotencyKey);
+
+    Optional<Transaction> findByIdempotencyKey(UUID idempotencyKey);
+
     @Query("""
     SELECT t FROM Transaction t
-    WHERE t.senderWallet.id = :walletId
-       OR t.receiverWallet.id = :walletId
+    LEFT JOIN t.senderWallet sender
+    JOIN t.receiverWallet receiver
+    WHERE sender.id = :walletId
+       OR receiver.id = :walletId
     """)
     Page<Transaction> findByWalletId(
             @Param("walletId") UUID walletId,

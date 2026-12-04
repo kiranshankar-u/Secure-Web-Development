@@ -12,6 +12,9 @@ export default function Dashboard() {
     const [error, setError] = useState('')
     const [message, setMessage] = useState('')
     const [busy, setBusy] = useState(false)
+    const [depositAmount, setDepositAmount] = useState('')
+    const [depositBusy, setDepositBusy] = useState(false)
+    const depositKeyRef = useRef(crypto.randomUUID())
 
     // One idempotency key per payment attempt; reused if the same form is retried
     const keyRef = useRef(crypto.randomUUID())
@@ -88,6 +91,47 @@ export default function Dashboard() {
         }
     }
 
+    const handleDeposit = async (e) => {
+        e.preventDefault()
+        setError('')
+        setMessage('')
+
+        const amount = Number(depositAmount)
+
+        if (
+            !Number.isFinite(amount) ||
+            amount <= 0 ||
+            amount > 10000 ||
+            !/^\d+(\.\d{1,2})?$/.test(depositAmount)
+        ) {
+            setError('Enter a valid deposit amount between 0.01 and 10000, with up to 2 decimal places.')
+            return
+        }
+
+        setDepositBusy(true)
+
+        try {
+            await api('/api/wallets/me/deposit', {
+                method: 'POST',
+                headers: {
+                    'Idempotency-Key': depositKeyRef.current,
+                },
+                body: {
+                    amount,
+                },
+            })
+
+            setMessage(`Deposit of ${amount.toFixed(2)} EUR completed successfully.`)
+            setDepositAmount('')
+            depositKeyRef.current = crypto.randomUUID()
+
+            await loadData()
+        } catch (err) {
+            handleError(err)
+        } finally {
+            setDepositBusy(false)
+        }
+    }
     const handleLogout = async () => {
         try {
             await api('/api/auth/logout', { method: 'POST' })
@@ -115,7 +159,17 @@ export default function Dashboard() {
                 <h2>Wallet</h2>
                 {balance && <p style={{ fontSize: 24 }}>{balance.balance} {balance.currency}</p>}
             </section>
-
+            <section>
+                <h2>Add money to wallet</h2>
+                <form onSubmit={handleDeposit} style={{ display: 'grid', gap: 8, maxWidth: 420 }}>
+                    <input type="number" step="0.01" min="0.01" max="10000" placeholder="Deposit amount (EUR)" value={depositAmount} onChange={(e) => { setDepositAmount(e.target.value)
+                        depositKeyRef.current = crypto.randomUUID()}} required/>
+                    <button type="submit" disabled={depositBusy}>
+                        {depositBusy ? 'Processing…' : 'Deposit'}
+                    </button>
+                </form>
+                <p>Maximum deposit: €10,000.00</p>
+            </section>
             <section>
                 <h2>Send money</h2>
                 <form onSubmit={handlePayment} style={{ display: 'grid', gap: 8, maxWidth: 420 }}>

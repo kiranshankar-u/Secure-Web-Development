@@ -12,16 +12,29 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.security.core.Authentication;
+import com.securepay.dto.request.DepositRequest;
+import com.securepay.dto.response.DepositResponse;
+import com.securepay.service.DepositService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/wallets")
 public class WalletController{
     private final WalletService walletService;
     private final WalletHistoryService walletHistoryService;
+    private final DepositService depositService;
 
-    public WalletController(WalletService walletService, WalletHistoryService walletHistoryService){
+    public WalletController(WalletService walletService, WalletHistoryService walletHistoryService,
+                            DepositService depositService){
         this.walletService = walletService;
         this.walletHistoryService = walletHistoryService;
+        this.depositService = depositService;
     }
 
     @GetMapping("/me")
@@ -48,5 +61,20 @@ public class WalletController{
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         return walletHistoryService.getMyLedger(authentication.getName(),page, size);
+    }
+
+    @PostMapping("/me/deposit")
+    public ResponseEntity<DepositResponse> deposit(
+            Authentication authentication,
+            @RequestHeader("Idempotency-Key") UUID idempotencyKey,
+            @Valid @RequestBody DepositRequest request) {
+
+        DepositResponse response = depositService.deposit(
+                authentication.getName(),
+                idempotencyKey,
+                request
+        );
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

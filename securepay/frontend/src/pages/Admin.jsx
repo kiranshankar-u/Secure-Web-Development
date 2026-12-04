@@ -4,7 +4,7 @@ import { api } from '../api'
 
 // IMPORTANT: these must match the values in your AccountStatus.java enum exactly.
 // Your earlier test got a 400 with "BLOCKED", so check the file and edit this list.
-const STATUSES = ['ACTIVE', 'FROZEN']
+const STATUSES = ['ACTIVE', 'LOCKED']
 
 export default function Admin() {
     const navigate = useNavigate()

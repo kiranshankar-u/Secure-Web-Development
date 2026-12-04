@@ -46,6 +46,8 @@ import org.springframework.test.web.servlet.MvcResult;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import com.securepay.entity.TransactionType;
+
 @SpringBootTest
 @AutoConfigureMockMvc
 class WalletHistoryIntegrationTest {
@@ -190,6 +192,7 @@ class WalletHistoryIntegrationTest {
         transaction.setTransactionStatus(TransactionStatus.COMPLETED);
         transaction.setDescription(description);
         transaction.setIdempotencyKey(UUID.randomUUID());
+        transaction.setTransactionType(TransactionType.PAYMENT);
 
         return transactionRepository.save(transaction);
     }

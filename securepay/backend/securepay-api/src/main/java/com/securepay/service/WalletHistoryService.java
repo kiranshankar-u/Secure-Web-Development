@@ -5,6 +5,7 @@ import com.securepay.dto.response.PageResponse;
 import com.securepay.dto.response.TransactionResponse;
 import com.securepay.entity.LedgerEntry;
 import com.securepay.entity.Transaction;
+import com.securepay.entity.TransactionType;
 import com.securepay.entity.Wallet;
 import com.securepay.exception.ResourceNotFoundException;
 import com.securepay.repository.LedgerEntryRepository;
@@ -42,7 +43,11 @@ public class WalletHistoryService{
         Page<Transaction> result = transactionRepository.findByWalletId(walletId, pageable(page,size));
         return toPage(result.map(t -> new TransactionResponse(
                 t.getId(),
-                t.getSenderWallet().getId().equals(walletId) ? "SENT" : "RECEIVED",
+                t.getTransactionType() == TransactionType.DEPOSIT
+                        ? "TOP_UP"
+                        : t.getSenderWallet().getId().equals(walletId)
+                        ? "SENT"
+                        : "RECEIVED",
                 t.getAmount(),
                 t.getCurrency(),
                 t.getTransactionStatus().name(),

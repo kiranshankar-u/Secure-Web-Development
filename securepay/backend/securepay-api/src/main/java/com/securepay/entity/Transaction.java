@@ -26,7 +26,7 @@ public class Transaction{
 
     // sender_wallet UUID not null
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="sender_wallet_id", nullable=false)
+    @JoinColumn(name="sender_wallet_id", nullable=true)
     private Wallet senderWallet;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -42,6 +42,10 @@ public class Transaction{
     @Enumerated(EnumType.STRING)
     @Column(name="status",nullable = false)
     private TransactionStatus transactionStatus;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "transaction_type", nullable = false)
+    private TransactionType transactionType;
 
     @Column(name="description")
     private String description;
@@ -124,6 +128,13 @@ public class Transaction{
         this.transactionStatus = transactionStatus;
     }
 
+    public TransactionType getTransactionType() {
+        return transactionType;
+    }
+
+    public void setTransactionType(TransactionType transactionType) {
+        this.transactionType = transactionType;
+    }
     public Instant getCreatedAt() {
         return createdAt;
     }
