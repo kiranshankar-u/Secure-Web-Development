@@ -85,10 +85,11 @@ SecurePay/
 ## 9. Database Configuration
 
 ## 10. Backend Setup Instructions
-
+```
 cd backend\securepay-api
 .\mvnw.cmd clean install
 .\mvnw.cmd spring-boot:run
+```
 
 ## 11. Frontend Setup Instructions
 
