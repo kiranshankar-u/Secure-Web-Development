@@ -28,6 +28,7 @@ OWASP ZAP
 Burpsuite
 Postman
 GitHub CodeQL
+```
 +---------------------+-----------------------------+
 | Component           | Technology                  |
 +=====================+=============================+
@@ -49,7 +50,7 @@ GitHub CodeQL
 +---------------------+-----------------------------+
 | Frontend routing    | React Router 7              |
 +---------------------+-----------------------------+
-
+```
 ## 5. Application Architecture
 
 ## 6. Security Features
@@ -62,6 +63,7 @@ GitHub CodeQL
 - Transaction integrity
 
 ## 7. Project Structure
+```
 SecurePay/
 │
 ├── backend/
@@ -77,7 +79,7 @@ SecurePay/
 │   └── vite.config.js
 │
 └── README.md
-
+```
 ## 8. Prerequisites
 
 ## 9. Database Configuration
