@@ -35,3 +35,18 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# Local SSL keystores and certificates
+*.p12
+*.pfx
+*.key
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Generated dependencies and build output
+node_modules/
+target/
+dist/
