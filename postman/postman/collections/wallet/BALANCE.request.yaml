@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/wallets/me/balance
+method: GET
+headers:
+  X-XSRF-TOKEN: 0800c0ec-68b0-4355-be6b-707d1c255cf7
+order: 2000

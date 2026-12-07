@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/wallets/me/ledger
+method: GET
+headers:
+  "": ""
+order: 1000

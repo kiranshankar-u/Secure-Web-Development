@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/auth/logout
+method: POST
+headers:
+  X-XSRF-TOKEN: f79f3b2b-e30d-4d7b-a7f7-df7dc936259f
+body:
+  type: json
+  content: ""
+order: 1000
