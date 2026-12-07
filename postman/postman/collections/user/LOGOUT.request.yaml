@@ -1,9 +1,9 @@
 $kind: http-request
 description: ""
-url: http://localhost:8080/api/auth/logout
+url: "{{base url}}/api/auth/logout"
 method: POST
 headers:
-  X-XSRF-TOKEN: f79f3b2b-e30d-4d7b-a7f7-df7dc936259f
+  X-XSRF-TOKEN: "{{X-XSRF-TOKEN}}"
 body:
   type: json
   content: ""

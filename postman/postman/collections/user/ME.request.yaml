@@ -1,7 +1,7 @@
 $kind: http-request
 description: ""
-url: http://localhost:8080/api/auth/me
+url: "{{base url}}/api/auth/me"
 method: GET
 headers:
-  X-XSRF-TOKEN: f5bdfff6-9b9e-4cba-be28-195158d66fcc
+  X-XSRF-TOKEN: "{{X-XSRF-TOKEN}}"
 order: 2000

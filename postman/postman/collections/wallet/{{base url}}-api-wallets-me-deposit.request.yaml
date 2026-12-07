@@ -1,0 +1,12 @@
+$kind: http-request
+name: "{{base url}}/api/wallets/me/deposit"
+description: ""
+url: "{{base url}}/api/wallets/me/deposit"
+method: POST
+headers:
+  X-XSRF-TOKEN: "{{X-XSRF-TOKEN}}"
+  Idempotency-Key: 550e8400-e29b-41d4-a716-446655440020
+body:
+  type: json
+  content: "{\r\n    \"amount\": 10.00\r\n}"
+order: 4000

@@ -1,5 +1,10 @@
 $kind: http-request
 description: ""
-url: http://localhost:8080/api/wallets/me
+url: "{{base url}}/api/wallets/me"
 method: GET
+headers:
+  X-XSRF-TOKEN: "{{X-XSRF-TOKEN}}"
+body:
+  type: json
+  content: ""
 order: 1000

@@ -1,0 +1,11 @@
+$kind: http-request
+name: "{{base url}}/api/admin/users/b02badaa-ed7d-4979-9851-b287a6f29f2c/status"
+description: ""
+url: "{{base url}}/api/admin/users/b02badaa-ed7d-4979-9851-b287a6f29f2c/status"
+method: PATCH
+headers:
+  X-XSRF-TOKEN: "{{X-XSRF-TOKEN}}"
+body:
+  type: json
+  content: "{\r\n    \"status\": \"FROZEN\"\r\n}"
+order: 1000

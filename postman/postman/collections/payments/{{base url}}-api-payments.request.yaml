@@ -1,0 +1,20 @@
+$kind: http-request
+name: "{{base url}}/api/payments"
+description: ""
+url: "{{base url}}/api/payments"
+method: GET
+headers:
+  X-XSRF-TOKEN: "{{X-XSRF-TOKEN}}"
+  Idempotency-Key: 550e8400-e29b-41d4-a716-446655440004
+body:
+  type: json
+  content: "{\r
+
+    \    \"receiverWalletId\": \"120da4e4-0f6a-49de-bd8d-ce25d960834f\",\r
+
+    \    \"amount\": 10.00,\r
+
+    \    \"description\": \"sending money test to customer2\"\r
+
+    }"
+order: 1000

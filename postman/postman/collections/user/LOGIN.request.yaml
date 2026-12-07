@@ -1,16 +1,16 @@
 $kind: http-request
 description: ""
-url: http://localhost:8080/api/auth/login
+url: "{{base url}}/api/auth/login"
 method: POST
 headers:
-  X-XSRF-TOKEN: f5bdfff6-9b9e-4cba-be28-195158d66fcc
+  X-XSRF-TOKEN: "{{X-XSRF-TOKEN}}"
 body:
   type: json
   content: "{\r
 
-    \    \"email\": \"cutomer2@securepay.test\",\r
+    \    \"email\": \"test1@securepay.test\",\r
 
-    \    \"password\": \"Whatapasswordtome@123\"\r
+    \    \"password\": \"{{vault:PASSWORD}}\"\r
 
     }"
 order: 3000

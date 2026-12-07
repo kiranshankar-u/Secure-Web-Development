@@ -1,16 +1,18 @@
 $kind: http-request
 description: ""
-url: http://localhost:8080/api/auth/register
+url: "{{base url}}/api/auth/register"
 method: POST
+headers:
+  X-XSRF-TOKEN: "{{X-XSRF-TOKEN}}"
 body:
   type: json
   content: "{\r
 
-    \    \"email\": \"cutomer2@securepay.test\",\r
+    \    \"email\": \"admin2@securepay.test\",\r
 
-    \    \"password\":\"Whatapasswordtome@123\",\r
+    \    \"password\":\"{{vault:ADMIN_PASSWORD}}\",\r
 
-    \    \"confirmPassword\": \"Whatapasswordtome@123\"\r
+    \    \"confirmPassword\": \"{{vault:ADMIN_PASSWORD}}\"\r
 
     }"
 order: 4000

@@ -1,7 +1,19 @@
 $kind: http-request
 description: ""
-url: http://localhost:8080/api/auth/csrf
+url: "{{base url}}/api/auth/csrf"
 method: GET
 headers:
   token: 49b61125-4450-4fb5-ac52-ea5363617fd9
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      pm.environment.set(\"X-XSRF-TOKEN\", response.token);\r
+
+      \r
+
+      console.log(\"CSRF token captured successfully\");"
+    language: text/javascript
 order: 5000
