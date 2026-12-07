@@ -52,6 +52,7 @@ GitHub CodeQL
 +---------------------+-----------------------------+
 ```
 ## 5. Application Architecture
+![Application Architecture](./Architeture_diagram.png)
 
 ## 6. Security Features
 - BCrypt password hashing
@@ -81,12 +82,36 @@ SecurePay/
 └── README.md
 ```
 ## 8. Prerequisites
+Ensure below following software's are installed and running
+* java
+* nodeJS and np
+* postgreSQL
 
 ## 9. Database Configuration
+Ensure PostgreSQL is installed and running.
+
+```
+CREATE USER securepay_app WITH PASSWORD 'your_password';
+
+CREATE DATABASE securepay_db
+OWNER securepay_app;
+```
+
+configure the credentials in the environment variables in powershell/bash or terminal for the application easy access
+```
+$env:DB_PASSWORD="your_password"
+```
+Flyway automatically takes care of schema migrations when the backend application starts
 
 ## 10. Backend Setup Instructions
 ```
+# navigate to backend
 cd backend\securepay-api
+
+# run the below command to generate self signed certificate for HTTPS protocol
+keytool -genkeypair -alias securepay-local -keyalg RSA -keysize 2048 -storetype PKCS12 -keystore .\src\main\resources\securepay-local.p12 -validity 365 -dname "CN=localhost, OU=Development, O=SecurePay, L=Dublin, ST=Leinster, C=IE" -ext "SAN=dns:localhost,ip:127.0.0.1" -storepass changeit -keypass changeit
+
+# run below commands to start the application
 .\mvnw.cmd clean install
 .\mvnw.cmd spring-boot:run
 ```
@@ -94,13 +119,50 @@ cd backend\securepay-api
 ## 11. Frontend Setup Instructions
 
 ```
+# navigate to frontend
 cd frontend
+
 npm install
 npm run dev
 ```
+
 ## 12. Running the Application
+1. open the application in browser
+2. register the customer
+3. login to registered customer with valid credentials
+4. access customer dashboard
+5. view the wallet balance
+6. view transaction history and ledger records
+7. make a customer-to-customer payment
+8. verify corresponding debit and credit transaction records.
+9. Log in using administrator to access admin features 
 
 ## 13. API Endpoints
+```
++---------------+------------------------------+------------------------------+
+| HTTP Method   | Endpoint                     | Description                  |
++===============+==============================+==============================+
+| GET           | /api/auth/csrf               | Retrieve CSRF token          |
++---------------+------------------------------+------------------------------+
+| POST          | /api/auth/register           | Register a customer          |
++---------------+------------------------------+------------------------------+
+| POST          | /api/auth/login              | Authenticate a user          |
++---------------+------------------------------+------------------------------+
+| POST          | /api/auth/logout             | Log out                      |
++---------------+------------------------------+------------------------------+
+| GET           | /api/auth/me                 | Retrieve authenticated user  |
++---------------+------------------------------+------------------------------+
+| GET           | /api/wallets/me/balance      | Retrieve wallet balance      |
++---------------+------------------------------+------------------------------+
+| GET           | /api/wallets/me/transactions | Retrieve transaction history |
++---------------+------------------------------+------------------------------+
+| GET           | /api/wallets/me/ledger       | Retrieve wallet ledger       |
++---------------+------------------------------+------------------------------+
+| POST          | /api/payments                | Initiate a payment           |
++---------------+------------------------------+------------------------------+
+| GET           | /api/admin/users             | Retrieve users (Admin only)  |
++---------------+------------------------------+------------------------------+
+```
 
 ## 14. Testing
 - Integration testing
@@ -108,10 +170,13 @@ npm run dev
 - GitHub CodeQL analysis
 
 ## 15. Test Accounts
+ROLES      
+CUSTOMER    Access to dashboard, wallet, balance, transaction and customer payments
+ADMIN       Admin user management
 
 ## 16. Known Limitations
-
-## 17. Future Enhancements
-
-## 18. Author
+* The application is designed as an academic and local development project
+* Self signed HTTPS certificate
+* Application is not intended for financial transactions
+  
   

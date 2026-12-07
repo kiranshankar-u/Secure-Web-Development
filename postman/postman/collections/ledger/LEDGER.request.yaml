@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: http://localhost:8080/api/wallets/me/ledger
+url: http://{{base_url}}/api/wallets/me/ledger
 method: GET
 headers:
   "": ""
